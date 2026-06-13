@@ -1,7 +1,7 @@
 {
   "name": "tabby-backslash-newline",
-  "version": "1.0.3",
-  "description": "Tabby plugin that sends backslash newline (\\\\n) for line continuation",
+  "version": "1.1.0",
+  "description": "Tabby plugin that sends a newline on a hotkey, with an optional backslash for line continuation",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
@@ -14,7 +14,8 @@
   "type": "commonjs",
   "peerDependencies": {
     "@angular/core": "^15.0.0",
-    "@angular/common": "^15.0.0"
+    "@angular/common": "^15.0.0",
+    "@angular/forms": "^15.0.0"
   },
   "devDependencies": {
     "@types/node": "^24.3.1",

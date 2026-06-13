@@ -1,14 +1,25 @@
 # Tabby Backslash Newline Plugin
 
-A Tabby terminal plugin that enables line continuation in terminal sessions by adding Shift+Enter hotkey to send backslash newline (`\\\n`) sequences. Perfect for writing multi-line shell commands, scripts, and command-line operations.
+A Tabby terminal plugin that adds a Shift+Enter hotkey to send a newline into the terminal. By default it sends a plain newline (`\n`); an optional checkbox lets you prepend a backslash (` \\\n`) for shell line continuation. Perfect for writing multi-line shell commands, scripts, and command-line operations.
 
 ## Features
 
-- **Line Continuation**: Press Shift+Enter to send ` \\\n` (space + backslash + newline) for continuing commands across multiple lines
+- **Plain Newline or Line Continuation**: Press Shift+Enter to send a newline. A settings checkbox toggles whether a space + backslash (` \\`) is prepended for shell line continuation.
+- **Configurable Text**: Customize exactly what is sent (supports `\n`, `\t`, `\\` escapes).
 - **Shell Scripting Support**: Perfect for writing long commands, complex pipes, and multi-line shell scripts
 - **Multi-tab Support**: Works across all terminal tabs and split views  
 - **Smart Terminal Detection**: Automatically finds the active terminal instance, including in split views
 - **Cross-platform**: Uses system-appropriate line endings (Windows/Unix compatible)
+
+## Settings
+
+Open **Settings → Backslash Newline**:
+
+- **Include backslash ( \\ ) for line continuation** — when checked, the hotkey sends ` \\\n` (space + backslash + newline) like classic shell line continuation. When unchecked (default), it sends only the text below.
+- **Text to Send** — the text emitted by the hotkey (default `\n`, a plain newline).
+- A live **Preview** shows exactly what will be sent.
+
+> **Note:** As of v1.1.0 the default is a **plain newline** with the backslash *off*. Tick the checkbox to restore the original ` \\\n` line-continuation behavior.
 
 ## Installation
 

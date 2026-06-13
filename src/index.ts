@@ -35,7 +35,8 @@ export class BackslashNewlineConfigProvider extends ConfigProvider {
             'shift-enter-newline': ['Shift-Enter'],
         },
         backslashNewline: {
-            customText: ' \\\n',
+            customText: '\n',
+            includeBackslash: false,
         },
     }
 }
@@ -122,8 +123,10 @@ export class BackslashNewlineHandler {
         const terminalTab = tab as TerminalTab
 
         // 從配置中讀取自訂文字，如果沒有則使用預設值
-        const customText = this.config.store?.backslashNewline?.customText || ' \\\n'
-        const textToSend = this.processEscapeSequences(customText)
+        const customText = this.config.store?.backslashNewline?.customText || '\n'
+        // 是否在前面加上反斜線（line continuation）—— 由設定中的核取方塊控制
+        const includeBackslash = !!this.config.store?.backslashNewline?.includeBackslash
+        const textToSend = (includeBackslash ? ' \\' : '') + this.processEscapeSequences(customText)
         
         try {
             // Try using session

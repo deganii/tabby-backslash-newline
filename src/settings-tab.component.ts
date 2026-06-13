@@ -5,14 +5,32 @@ import { ConfigService } from 'tabby-core'
     template: `
         <h3>Backslash Newline Settings</h3>
         <div class="form-group">
-            <label>Custom Text to Send:</label>
+            <div class="form-check">
+                <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="includeBackslashCheck"
+                    [(ngModel)]="includeBackslash"
+                    (change)="onTextChange()"
+                />
+                <label class="form-check-label" for="includeBackslashCheck">
+                    Include backslash ( \\ ) for line continuation
+                </label>
+            </div>
+            <small class="form-text text-muted">
+                When checked, a space + backslash is prepended so the shell continues the line ( \\ then newline ).
+                When unchecked, only the text below is sent (a plain newline by default).
+            </small>
+        </div>
+        <div class="form-group">
+            <label>Text to Send:</label>
             <div class="input-group">
                 <input
                     type="text"
                     class="form-control"
                     [(ngModel)]="customText"
                     (input)="onTextChange()"
-                    placeholder="Enter custom text (e.g., \\\\\\n)"
+                    placeholder="Enter text (e.g., \\\\n)"
                 />
                 <div class="input-group-append">
                     <button class="btn btn-outline-secondary" type="button" (click)="resetToDefault()">
@@ -21,7 +39,7 @@ import { ConfigService } from 'tabby-core'
                 </div>
             </div>
             <small class="form-text text-muted">
-                Enter the text to send when hotkey is pressed. Use \\\\n for newline, \\\\t for tab, \\\\\\\\ for backslash.
+                Use \\\\n for newline, \\\\t for tab, \\\\\\\\ for backslash.
                 <span class="text-success" *ngIf="saveStatus">✓ Settings saved automatically</span>
             </small>
         </div>
@@ -44,20 +62,24 @@ import { ConfigService } from 'tabby-core'
     `,
 })
 export class BackslashNewlineSettingsTabComponent {
-    customText: string = ' \\\n'
+    customText: string = '\n'
+    includeBackslash: boolean = false
     saveStatus: boolean = false
-    private readonly defaultText = ' \\\n'
+    private readonly defaultText = '\n'
 
     constructor(private config: ConfigService) {
         this.customText = this.config.store?.backslashNewline?.customText || this.defaultText
+        this.includeBackslash = !!this.config.store?.backslashNewline?.includeBackslash
     }
 
     onTextChange() {
         // 直接設定配置值
-        if (!this.config.store.backslashNewline) {
-            (this.config.store as any).backslashNewline = {}
+        const store: any = this.config.store
+        if (!store.backslashNewline) {
+            store.backslashNewline = {}
         }
-        (this.config.store as any).backslashNewline.customText = this.customText
+        store.backslashNewline.customText = this.customText
+        store.backslashNewline.includeBackslash = this.includeBackslash
         this.config.save()
 
         // Show save status for 2 seconds
@@ -69,14 +91,19 @@ export class BackslashNewlineSettingsTabComponent {
 
     resetToDefault() {
         this.customText = this.defaultText
+        this.includeBackslash = false
         this.onTextChange()
     }
 
     getPreviewText(): string {
-        return this.customText
+        const full = (this.includeBackslash ? ' \\' : '') + this.customText
+        return full
             .replace(/\\\\/g, '\\')
             .replace(/\\n/g, '⏎')
             .replace(/\\t/g, '→')
+            .replace(/\n/g, '⏎')
+            .replace(/\r/g, '⏎')
+            .replace(/\t/g, '→')
             .replace(/ /g, '·')
     }
 }
